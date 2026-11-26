@@ -61,3 +61,10 @@ be suppressed by the same filter that let the losses happen.
   - `.flush()` and `.close()` delegate to the wrapped handler.
 - `LossSummary(lost, total_lost)` - frozen dataclass attached to the summary record
   as `record.loss_summary`.
+
+## Design notes
+
+The window stores values eagerly rather than keeping running aggregates. Running
+sums drift with floating point over long streams, and recomputing from a small
+buffer is cheap enough that the drift is not worth the speed.
+
